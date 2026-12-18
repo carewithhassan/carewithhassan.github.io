@@ -1,0 +1,1 @@
+const $=id=>document.getElementById(id);function show(v,d){$('err').hidden=true;$('rvalue').textContent=v;$('rdetail').textContent=d||'';$('result').hidden=false;}function fail(m){$('err').textContent=m;$('err').hidden=false;$('result').hidden=true;}function pos(id){return parseFloat($(id).value);}function trim(n){return n.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');}
