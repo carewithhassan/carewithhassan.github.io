@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nursing Practice Test — Care With Hassan</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:linear-gradient(160deg,#102B46,#0d3a4a 60%,#16A6A1);min-height:100vh;padding:16px;color:#102B46}
+.wrap{max-width:640px;margin:0 auto}
+.hero{text-align:center;color:#fff;padding:26px 10px 18px}
+.hero .tag{letter-spacing:2px;font-size:12px;color:#7fe3dc;font-weight:700}
+.hero h1{font-size:30px;margin:8px 0}.hero p{opacity:.9;font-size:15px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.meta{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:#16A6A1;margin-bottom:10px}
+.bar{height:10px;background:#e6f0f2;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#16A6A1,#102B46);width:0;transition:.4s}
+.q{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;border:2px solid #d7e6ea;border-radius:16px;background:#F2F7FA;font-size:16px;font-weight:600;cursor:pointer;min-height:56px}
+.opt:active{transform:scale(.99)}
+.opt.correct{background:#e2f7e8;border-color:#1faa55;color:#0c6b34}
+.opt.wrong{background:#fde8e8;border-color:#e0393e;color:#9b1c20}
+.opt:disabled{opacity:.85}
+.exp{display:none;background:#fff8e1;border-left:5px solid #f2b705;border-radius:12px;padding:14px;margin:14px 0;font-size:15px;line-height:1.5}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:16px;background:linear-gradient(90deg,#16A6A1,#102B46);color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin-top:14px;min-height:56px}
+input{width:100%;padding:16px;border:2px solid #d7e6ea;border-radius:16px;font-size:16px;margin:8px 0}
+.score{font-size:54px;font-weight:900;text-align:center;color:#102B46}
+.review{margin-top:16px}.review div{border-top:1px solid #e6f0f2;padding:12px 0;font-size:15px;line-height:1.5}
+.foot{text-align:center;color:#d9f4f1;font-size:13px;padding:18px}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="tag">CARE WITH HASSAN · NURSING EDUCATION</div><h1>Nursing Practice Test</h1><p>20 MCQs · One by One · Instant Result · Learn • Care • Inspire</p></div>
+<div class="card" id="app"></div>
+<div class="foot">Muhammad Hassan Azhar · Care With Hassan<br>For education only. Always follow your institution protocol.</div>
+</div>
+<script>
+const Q=[
+["Normal adult respiratory rate range is:",["8–12/min","12–20/min","20–28/min","28–36/min"],1,"Normal adult respiratory rate is 12–20 breaths per minute."],
+["Which site is best for checking pulse in an unconscious adult?",["Radial","Brachial","Carotid","Dorsalis pedis"],2,"Carotid pulse is checked first in an unconscious adult."],
+["Normal blood pressure for a healthy adult is about:",["90/60 mmHg","120/80 mmHg","140/100 mmHg","160/110 mmHg"],1,"About 120/80 mmHg is normal for a healthy adult."],
+["Hand hygiene is the most effective way to prevent:",["Falls","Infection","Pain","Bleeding"],1,"Hand hygiene is the single most effective infection-prevention measure."],
+["Insulin is given by which route commonly?",["Oral","Subcutaneous","Intramuscular","Intravenous only"],1,"Insulin is commonly given subcutaneously."],
+["Which vitamin deficiency causes night blindness?",["Vitamin C","Vitamin D","Vitamin A","Vitamin B12"],2,"Vitamin A deficiency causes night blindness."],
+["The normal range of body temperature is:",["35–36°C","36.5–37.5°C","38–39°C","39–40°C"],1,"Normal body temperature is about 36.5–37.5°C."],
+["Which organ produces insulin?",["Liver","Kidney","Pancreas","Spleen"],2,"Beta cells of the pancreas produce insulin."],
+["A patient with SpO2 88% on room air needs:",["No action","Oxygen and assessment","Discharge","Only reassurance"],1,"Low oxygen saturation needs assessment and oxygen as prescribed."],
+["Which position helps breathing in a breathless patient?",["Supine flat","Fowler position","Prone","Trendelenburg"],1,"Fowler (sitting up) position eases breathing."],
+["Normal fasting blood glucose is about:",["40–60 mg/dL","70–99 mg/dL","140–180 mg/dL","200–250 mg/dL"],1,"Normal fasting glucose is about 70–99 mg/dL."],
+["Which is a sign of hypoglycemia?",["Sweating and trembling","Dry hot skin","Slow pulse","Weight gain"],0,"Sweating, trembling and hunger are early hypoglycemia signs."],
+["IV potassium must never be given as:",["Infusion","IV push bolus","With fluids","Slow drip"],1,"IV potassium is never given as a direct IV push."],
+["The first step in the nursing process is:",["Planning","Assessment","Evaluation","Implementation"],1,"Assessment is the first step of the nursing process."],
+["Which blood group is the universal donor?",["AB positive","O negative","A positive","B negative"],1,"O negative is the universal donor group."],
+["Normal urine output in an adult is at least:",["10 mL/hour","30 mL/hour","100 mL/hour","200 mL/hour"],1,"At least 30 mL/hour indicates adequate kidney perfusion."],
+["Which drug is used to treat anaphylaxis first?",["Antihistamine","Adrenaline (epinephrine)","Steroid","Paracetamol"],1,"Adrenaline IM is the first treatment for anaphylaxis."],
+["Glasgow Coma Scale maximum score is:",["10","12","15","20"],2,"GCS maximum is 15, minimum is 3."],
+["Which is the best indicator of fluid status daily?",["Height","Daily weight","Pulse only","Skin colour"],1,"Daily weight is the best simple indicator of fluid change."],
+["Before giving any medicine, the nurse must check:",["Only the drug name","Right patient, drug, dose, route, time","Only the dose","Only the time"],1,"The five rights must be checked before every medicine."]
+];
+let i=0,score=0,answers=[],name="";
+const app=document.getElementById('app');
+function start(){app.innerHTML=`<div class="q" style="text-align:center">Welcome! Best of Luck</div>
+<p style="text-align:center;margin-bottom:10px">20 Questions · Instant answer with explanation</p>
+<input id="nm" placeholder="Your name"><input id="cl" placeholder="College name (optional)">
+<button class="btn" onclick="begin()">START TEST →</button>`}
+function begin(){name=document.getElementById('nm').value.trim();if(!name){alert('Please write your name');return}i=0;score=0;answers=[];show()}
+function show(){const q=Q[i];app.innerHTML=`<div class="meta"><span>Question ${i+1} / ${Q.length}</span><span>Score: ${score}</span></div>
+<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${q[0]}</div>
+${q[1].map((o,x)=>`<button class="opt" onclick="pick(${x},this)">${"ABCD"[x]}. ${o}</button>`).join('')}
+<div class="exp" id="exp"></div><div id="next"></div>`}
+function pick(x,btn){const q=Q[i],ok=x===q[2];if(ok)score++;answers.push({q:q[0],pick:q[1][x],right:q[1][q[2]],ok});
+document.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add('correct');else if(n===x)b.classList.add('wrong')});
+const e=document.getElementById('exp');e.style.display='block';e.innerHTML=`<b>${ok?'✓ Correct!':'✗ Wrong'}</b><br>${q[3]}`;
+document.getElementById('next').innerHTML=`<button class="btn" onclick="next()">${i===Q.length-1?'SEE RESULT →':'NEXT QUESTION →'}</button>`}
+function next(){i++;i<Q.length?show():result()}
+function result(){const pct=Math.round(score/Q.length*100);
+app.innerHTML=`<div class="q" style="text-align:center">${name}, your result</div>
+<div class="score">${score} / ${Q.length}</div><p style="text-align:center;font-weight:800;color:#16A6A1">${pct}% · ${pct>=80?'Excellent!':pct>=50?'Good, keep practicing':'Keep learning, you can do it!'}</p>
+<button class="btn" onclick="start()">RETAKE TEST</button>
+<div class="review"><div class="q" style="font-size:18px">Review Answers</div>
+${answers.map((a,n)=>`<div><b>${n+1}. ${a.ok?'✓':'✗'} ${a.q}</b><br>Your answer: ${a.pick}<br>Correct answer: <b>${a.right}</b></div>`).join('')}</div>`}
+start();
+</script></body></html>
